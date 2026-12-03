@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__.'/bootstrap.php';
+require_login();
+$rows=$db->query("SELECT s.ids,s.nazwa,s.identyfikator,s.koszt,s.datatime,s.X_srodka,s.Y_srodka,s.uwagi,p.nazwa pomieszczenie,t.nazwa typ,n.nazwa nazwa_srodka,u.nazwa podklad FROM srodek s JOIN pomieszczenie p ON p.idpom=s.idpom JOIN typ_srodka t ON t.idtyp=s.idtyp JOIN nazwa_srodka n ON n.idnazwa=s.idnazwa JOIN podklad u ON u.idpod=s.idpod ORDER BY s.ids")->fetch_all(MYSQLI_ASSOC);
+?>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Środki</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="style.css" rel="stylesheet"></head><body><?php require __DIR__.'/header.php'; ?>
+<main class="container py-4"><div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">Tabela środków</h1><?php if(is_logged()):?><a class="btn btn-primary" href="asset_edit.php">Dodaj środek</a><?php endif;?></div>
+<div class="table-responsive"><table class="table table-striped table-hover align-middle bg-white"><thead><tr><th>ID</th><th>Nazwa</th><th>Typ</th><th>Pomieszczenie</th><th>Podkład</th><th>Identyfikator</th><th>Koszt</th><th>Data</th><th>X/Y</th><?php if(is_logged()):?><th>Akcja</th><?php endif;?></tr></thead><tbody>
+<?php foreach($rows as $r):?><tr><td><?=$r['ids']?></td><td><?=e($r['nazwa_srodka'].' – '.$r['nazwa'])?></td><td><?=e($r['typ'])?></td><td><?=e($r['pomieszczenie'])?></td><td><?=e($r['podklad'])?></td><td><?=e($r['identyfikator'])?></td><td><?=number_format((float)$r['koszt'],2,',',' ')?> zł</td><td><?=e($r['datatime'])?></td><td><?=e($r['X_srodka'].', '.$r['Y_srodka'])?></td><?php if(is_logged()):?><td><a class="btn btn-sm btn-outline-primary" href="asset_edit.php?id=<?=$r['ids']?>">Edytuj</a></td><?php endif;?></tr><?php endforeach;?></tbody></table></div>
+</main><?php require __DIR__.'/footer.php'; ?><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>

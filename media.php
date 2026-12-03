@@ -1,0 +1,7 @@
+<?php require_once __DIR__.'/bootstrap.php'; 
+require_login();?>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filmy ArchiCAD</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="style.css" rel="stylesheet"></head><body><?php require __DIR__.'/header.php';?>
+<main class="container py-4"><h1 class="h3 mb-4">Filmy z programu ArchiCAD</h1><div class="row g-4">
+<div class="col-lg-6"><div class="card h-100"><div class="card-body"><h2 class="h5">Film 1 – wnętrze</h2><video class="w-100 rounded border" controls><source src="media/film1.mp4" type="video/mp4">Plik film1.mp4 nie został jeszcze wgrany.</video><p class="text-muted small mt-2 mb-0">Wgraj nagranie wewnątrz budynku jako <code>media/film1.mp4</code>.</p></div></div></div>
+<div class="col-lg-6"><div class="card h-100"><div class="card-body"><h2 class="h5">Film 2 – otoczenie i elewacja</h2><video class="w-100 rounded border" controls><source src="media/film2.mp4" type="video/mp4">Plik film2.mp4 nie został jeszcze wgrany.</video><p class="text-muted small mt-2 mb-0">Wgraj nagranie zewnętrzne jako <code>media/film2.mp4</code>.</p></div></div></div>
+</div></main><?php require __DIR__.'/footer.php';?><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
